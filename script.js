@@ -448,28 +448,34 @@ function renderCartPage() {
   if (shippingHint) {
     if (summary.subtotal > 0 && summary.subtotal < FREE_SHIPPING_FROM && summary.shipping > 0) {
       shippingHint.textContent = `До бесплатной доставки осталось ${formatPrice(FREE_SHIPPING_FROM - summary.subtotal)}`;
-    } else if (summary.subtotal >= FREE_SHIPPING_FROM || (summary.promo && summary.promo.code === "FREESHIP")) {
+    } else if (
+      summary.subtotal >= FREE_SHIPPING_FROM ||
+      (summary.promo && summary.promo.code === "FREESHIP")
+    ) {
       shippingHint.textContent = "У тебя бесплатная доставка 🎉";
     } else {
       shippingHint.textContent = "";
     }
   }
 
-  if (!checkoutBtn) return;
-
   if (cart.length === 0) {
     cartContainer.innerHTML = `
       <div class="empty-cart">
         <h3>Корзина пуста</h3>
         <p>Добавь товары из каталога, чтобы оформить заказ.</p>
-        <a hreftmlПерейти в каталог</a>
+        <a href="index.html" classг</a>
       </div>
     `;
-    checkoutBtn.disabled = true;
-    checkoutBtn.classList.add("disabled");
+
+    if (checkoutBtn) {
+      checkoutBtn.disabled = true;
+      checkoutBtn.classList.add("disabled");
+    }
   } else {
-    checkoutBtn.disabled = false;
-    checkoutBtn.classList.remove("disabled");
+    if (checkoutBtn) {
+      checkoutBtn.disabled = false;
+      checkoutBtn.classList.remove("disabled");
+    }
 
     cartContainer.innerHTML = cart
       .map(
@@ -488,12 +494,19 @@ function renderCartPage() {
 
             <div class="cart-item-actions">
               <div class="qty-control">
-                <button type="button" class="qty<span>${item.quantity}</span>
-                <button type="button"        </div>
+                <button
+                  type="button"
+                  class="qty-btn"
+                 </span>
 
-              <strong class="line-total">${formatPrice(item.price * item.quantity)}</strong>
+                <button
+                  type="button"
+                  class="qty-btn"
+                  data-action="plus"
+                 item.price * item.quantity)}</strong>
 
-              <button type="button" class="remove-link     </button>
+              <button                Удалить
+              </button>
             </div>
           </article>
         `

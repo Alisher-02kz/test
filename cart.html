@@ -4,17 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Корзина — ONLINEPETITE</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="site-header">
+  <link rel="stylesheet" href="style.css" class="site-header">
     <div class="container nav">
-      <a href="index.html">PETITE</a>
-
-
-      <nav class="nav-links">
-        <a index.htmlКаталог></a>
-        <a href>
+      <a href="index.html" class="logo"><nav class="nav-links"></nav></a>  
+       <a href="index.html">Каталог</a>
+       <a href="cart.html"> 
           Корзина
           <span id="headerCartCount" class="cart-badge">0</span>
         </a>
@@ -28,7 +22,8 @@
         <span class="section-label">Корзина</span>
         <h1>Твои выбранные товары</h1>
       </div>
-      index.html← Вернуться в каталог</a>
+
+      <a href="index.html">в каталог</a>
     </div>
 
     <div class="cart-layout">
@@ -85,14 +80,14 @@
 
           <form
             id="checkoutForm"
-            action="https://formsubmit.co/alisherabdullaev010203@gmail.com"
-            method="POST"
-ut type="hidden" name="_subject" value="Новый заказ с ONLINEPETITE" />
+            action="https://formsubmit.co/alisherabdullaev010203@gmail.com"  method="POST"
+          >
+            <input type="hidden" name="_subject" value="Новый заказ с ONLINEPETITE" />
             <input type="hidden" name="_template" value="table" />
             <input
               type="hidden"
               name="_next"
-              value="https://alisher-0zkz.github.io/onlinepetite/thanks.html"
+              value="https://alisher-0zkz.github.io/test/thanks.html"
             />
             <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
 
@@ -145,7 +140,8 @@ ut type="hidden" name="_subject" value="Новый заказ с ONLINEPETITE" /
   </main>
 
   <div id="toast" class="toast"></div>
-<script src="products.js"></script>
-<script src="script.js"></script>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
